@@ -32,8 +32,24 @@
     <button type="submit">Send Booking Request</button>
 </form>
 
+<h3>Booked Dates</h3>
+<p th:if="${#lists.isEmpty(bookings)}">No bookings yet.</p>
+<table th:unless="${#lists.isEmpty(bookings)}" border="1" cellpadding="5">
+    <tr>
+        <th>Date</th>
+        <th>Event Type</th>
+        <th>Status</th>
+    </tr>
+    <tr th:each="b : ${bookings}">
+        <td th:text="${b.eventDate}"></td>
+        <td th:text="${b.eventType}"></td>
+        <td th:text="${b.status}"></td>
+    </tr>
+</table>
+
 <hr>
 <h2>Reviews</h2>
+<p th:if="${#lists.isEmpty(reviews)}">No reviews yet.</p>
 <ul>
     <li th:each="r : ${reviews}">
         <strong th:text="${r.authorName}"></strong>
