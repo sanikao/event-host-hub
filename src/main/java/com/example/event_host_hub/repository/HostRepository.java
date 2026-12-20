@@ -8,8 +8,8 @@ import java.util.Optional;
 public interface HostRepository {
     List<Host> findAll();
     Optional<Host> findById(int id);
-    List<Host> search(String city, String language, Double maxPrice);
-    void save(Host host);
+    List<Host> search(String city, String language, Double maxPrice, String category);
+    int save(Host host); // возвращает id нового ведущего
     void update(Host host);
     void deleteById(int id);
     void updateAverageRating(int hostId, double avgRating);

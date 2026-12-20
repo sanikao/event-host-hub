@@ -14,6 +14,9 @@ GitHub: https://github.com/sanikao/event-host-hub
 | `Host` | Event host: name, city, languages, specialization, price, experience, availability, average rating | 1 host → N reviews, 1 host → N bookings |
 | `Review` | Customer review with rating 1–5 and comment | N:1 to Host |
 | `BookingRequest` | Booking request: client name, phone, event date and type, status (`PENDING` / `APPROVED` / `REJECTED`) | N:1 to Host |
+| `Category` | Event category: Wedding, Toy, Corporate, Gala, Birthday, Banquet | **N:M** to Host via the join table `host_categories` |
+
+All entities use private fields with getters/setters (encapsulation) and override `equals()`, `hashCode()` (by `id`) and `toString()`.
 
 Business rules (service layer):
 - a host must have a name, a city, a price > 0 and non‑negative experience;
@@ -32,15 +35,15 @@ Business rules (service layer):
 
 ```
 src/main/java/com/example/event_host_hub
-├── model        Host, Review, BookingRequest
-├── repository   HostRepository, ReviewRepository, BookingRepository (interfaces)
-│                JdbcHostRepository, JdbcReviewRepository, JdbcBookingRepository (JdbcTemplate)
+├── model        Host, Review, BookingRequest, Category
+├── repository   HostRepository, ReviewRepository, BookingRepository, CategoryRepository (interfaces)
+│                JdbcHostRepository, JdbcReviewRepository, JdbcBookingRepository, JdbcCategoryRepository (JdbcTemplate)
 ├── service      HostService, ReviewService, BookingService (business rules, validation)
 ├── controller   CustomerController, AdminController, HomeController
 └── exception    HostNotFoundException, InvalidDataException, GlobalExceptionHandler
 src/main/resources
 ├── application.properties
-├── schema.sql   tables hosts, reviews, bookings
+├── schema.sql   tables hosts, reviews, bookings, categories, host_categories
 ├── data.sql     seed data
 └── templates    Thymeleaf pages
 ```
@@ -67,7 +70,7 @@ The SQLite file `event_host_hub.db` is created in the project folder. Tables are
 | Method | URL | Description |
 |---|---|---|
 | GET | `/` | Redirect to the catalog |
-| GET | `/hosts` | Host catalog, filters: `?city=`, `?language=`, `?maxPrice=` |
+| GET | `/hosts` | Host catalog, filters: `?city=`, `?language=`, `?maxPrice=`, `?category=` |
 | GET | `/hosts/{id}` | Host profile, reviews, bookings, price estimate `?hours=` |
 | POST | `/hosts/{id}/reviews` | Add a review |
 | POST | `/hosts/{id}/bookings` | Send a booking request |
@@ -76,9 +79,9 @@ The SQLite file `event_host_hub.db` is created in the project folder. Tables are
 | Method | URL | Description |
 |---|---|---|
 | GET | `/admin/hosts` | List of hosts + add form |
-| POST | `/admin/hosts/add` | Add a host |
+| POST | `/admin/hosts/add` | Add a host (with categories `categoryIds`) |
 | GET | `/admin/hosts/edit/{id}` | Edit form |
-| POST | `/admin/hosts/update/{id}` | Save changes |
+| POST | `/admin/hosts/update/{id}` | Save changes (including categories) |
 | GET | `/admin/hosts/delete/{id}` | Delete a host |
 | GET | `/admin/bookings` | All bookings and reviews |
 | POST | `/admin/bookings/{id}/status` | Change booking status |

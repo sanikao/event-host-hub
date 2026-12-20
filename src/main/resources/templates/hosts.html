@@ -16,6 +16,11 @@
     <input type="text" name="city" placeholder="City (e.g. Bishkek)" th:value="${city}" />
     <input type="text" name="language" placeholder="Language (e.g. Kyrgyz)" th:value="${language}" />
     <input type="number" step="10" name="maxPrice" placeholder="Max budget ($)" th:value="${maxPrice}" />
+    <select name="category">
+        <option value="">All categories</option>
+        <option th:each="c : ${categories}" th:value="${c.name}" th:text="${c.name}"
+                th:selected="${c.name == category}"></option>
+    </select>
     <button type="submit">Filter</button>
     <a th:href="@{/hosts}">Reset</a>
 </form>
@@ -28,6 +33,7 @@
         <th>City</th>
         <th>Languages</th>
         <th>Specialization</th>
+        <th>Categories</th>
         <th>Experience</th>
         <th>Rating</th>
         <th>Price / Event</th>
@@ -41,6 +47,7 @@
         <td th:text="${h.city}">Bishkek</td>
         <td th:text="${h.languages}">Kyrgyz, Russian</td>
         <td th:text="${h.specialization}">Weddings</td>
+        <td th:text="${h.categoryNames}">Wedding, Toy</td>
         <td th:text="${h.experienceYears + ' yrs (' + h.getExperienceLevel() + ')'}">8 yrs</td>
         <td th:text="${'★ ' + h.averageRating}">★ 4.9</td>
         <td th:text="${'$' + h.pricePerEvent}">$650.0</td>

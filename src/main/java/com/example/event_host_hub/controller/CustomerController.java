@@ -28,15 +28,19 @@ public class CustomerController {
     public String catalog(@RequestParam(required = false) String city,
                           @RequestParam(required = false) String language,
                           @RequestParam(required = false) Double maxPrice,
+                          @RequestParam(required = false) String category,
                           Model model) {
         boolean hasFilter = (city != null && !city.isBlank())
                 || (language != null && !language.isBlank())
-                || (maxPrice != null && maxPrice > 0);
+                || (maxPrice != null && maxPrice > 0)
+                || (category != null && !category.isBlank());
 
-        model.addAttribute("hosts", hasFilter ? hostService.searchHosts(city, language, maxPrice) : hostService.getAllHosts());
+        model.addAttribute("hosts", hasFilter ? hostService.searchHosts(city, language, maxPrice, category) : hostService.getAllHosts());
         model.addAttribute("city", city);
         model.addAttribute("language", language);
         model.addAttribute("maxPrice", maxPrice);
+        model.addAttribute("category", category);
+        model.addAttribute("categories", hostService.getAllCategories());
         return "hosts";
     }
 

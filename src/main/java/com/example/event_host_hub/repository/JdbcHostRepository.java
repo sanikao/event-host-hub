@@ -32,7 +32,7 @@ public class JdbcHostRepository implements HostRepository {
     }
 
     @Override
-    public List<Host> search(String city, String language, Double maxPrice) {
+    public List<Host> search(String city, String language, Double maxPrice, String category) {
         StringBuilder sql = new StringBuilder("SELECT * FROM hosts WHERE 1=1");
         List<Object> params = new ArrayList<>();
 
@@ -48,13 +48,19 @@ public class JdbcHostRepository implements HostRepository {
             sql.append(" AND price_per_event <= ?");
             params.add(maxPrice);
         }
+        if (category != null && !category.isBlank()) {
+            // N:M — фильтр через связующую таблицу host_categories
+            sql.append(" AND id IN (SELECT hc.host_id FROM host_categories hc"
+                    + " JOIN categories c ON c.id = hc.category_id WHERE c.name = ?)");
+            params.add(category);
+        }
 
         sql.append(" ORDER BY average_rating DESC, id ASC");
         return jdbcTemplate.query(sql.toString(), new BeanPropertyRowMapper<>(Host.class), params.toArray());
     }
 
     @Override
-    public void save(Host host) {
+    public int save(Host host) {
         String sql = """
                 INSERT INTO hosts (full_name, city, languages, specialization, price_per_event, experience_years, available, average_rating)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -70,6 +76,9 @@ public class JdbcHostRepository implements HostRepository {
                 host.isAvailable() ? 1 : 0,
                 host.getAverageRating()
         );
+        // id только что добавленного ведущего — самый большой id в таблице
+        Integer newId = jdbcTemplate.queryForObject("SELECT MAX(id) FROM hosts", Integer.class);
+        return newId;
     }
 
     @Override

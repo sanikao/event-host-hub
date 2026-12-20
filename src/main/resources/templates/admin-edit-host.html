@@ -14,6 +14,13 @@
     <p><label>Price per Event:</label><br><input type="number" step="0.01" th:field="*{pricePerEvent}" required /></p>
     <p><label>Experience Years:</label><br><input type="number" th:field="*{experienceYears}" required /></p>
     <p><label><input type="checkbox" th:field="*{available}" /> Available for booking</label></p>
+    <p>
+        <label>Categories:</label><br>
+        <label th:each="c : ${categories}">
+            <input type="checkbox" name="categoryIds" th:value="${c.id}" th:checked="${host.hasCategory(c.id)}" />
+            <span th:text="${c.name}"></span>
+        </label>
+    </p>
     <button type="submit">Update Host</button>
     <a th:href="@{/admin/hosts}">Cancel</a>
 </form>

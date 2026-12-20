@@ -1,5 +1,7 @@
 package com.example.event_host_hub.model;
 
+import java.util.Objects;
+
 public class BookingRequest {
     private int id;
     private int hostId;
@@ -43,4 +45,24 @@ public class BookingRequest {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    // Две заявки равны, если у них одинаковый id
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof BookingRequest)) return false;
+        BookingRequest other = (BookingRequest) o;
+        return id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public String toString() {
+        return "BookingRequest{id=" + id + ", hostId=" + hostId + ", client='" + clientName
+                + "', date='" + eventDate + "', status='" + status + "'}";
+    }
 }

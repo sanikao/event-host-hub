@@ -21,6 +21,12 @@
     <input type="number" step="0.01" th:field="*{pricePerEvent}" placeholder="Price" required />
     <input type="number" th:field="*{experienceYears}" placeholder="Years Exp." required />
     <label><input type="checkbox" th:field="*{available}" /> Available</label>
+    <p>
+        Categories:
+        <label th:each="c : ${categories}">
+            <input type="checkbox" name="categoryIds" th:value="${c.id}" /> <span th:text="${c.name}"></span>
+        </label>
+    </p>
     <button type="submit">Add Host</button>
 </form>
 
@@ -33,6 +39,7 @@
         <th>City</th>
         <th>Languages</th>
         <th>Specialization</th>
+        <th>Categories</th>
         <th>Price</th>
         <th>Exp</th>
         <th>Rating</th>
@@ -47,6 +54,7 @@
         <td th:text="${h.city}"></td>
         <td th:text="${h.languages}"></td>
         <td th:text="${h.specialization}"></td>
+        <td th:text="${h.categoryNames}"></td>
         <td th:text="${h.pricePerEvent}"></td>
         <td th:text="${h.experienceYears}"></td>
         <td th:text="${h.averageRating}"></td>

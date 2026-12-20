@@ -1,5 +1,6 @@
 package com.example.event_host_hub.service;
 
+import com.example.event_host_hub.exception.HostNotFoundException;
 import com.example.event_host_hub.exception.InvalidDataException;
 import com.example.event_host_hub.model.Review;
 import com.example.event_host_hub.repository.HostRepository;
@@ -28,6 +29,9 @@ public class ReviewService {
     }
 
     public void addReview(int hostId, Review review) {
+        if (hostRepository.findById(hostId).isEmpty()) {
+            throw new HostNotFoundException("Host with ID " + hostId + " not found");
+        }
         if (review.getAuthorName() == null || review.getAuthorName().isBlank()) {
             throw new InvalidDataException("Author name is required");
         }

@@ -11,6 +11,7 @@
 <p><strong>City:</strong> <span th:text="${host.city}"></span></p>
 <p><strong>Languages:</strong> <span th:text="${host.languages}"></span></p>
 <p><strong>Specialization:</strong> <span th:text="${host.specialization}"></span></p>
+<p><strong>Categories:</strong> <span th:text="${host.categoryNames}"></span></p>
 <p><strong>Experience:</strong> <span th:text="${host.experienceYears + ' years (' + host.getExperienceLevel() + ')'}"></span></p>
 <p><strong>Rating:</strong> <span th:text="${'★ ' + host.averageRating}"></span></p>
 <p><strong>Base Price (up to 5h):</strong> $<span th:text="${host.pricePerEvent}"></span></p>

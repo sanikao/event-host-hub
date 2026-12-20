@@ -8,6 +8,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/admin")
 public class AdminController {
@@ -26,24 +28,28 @@ public class AdminController {
     public String manageHosts(Model model) {
         model.addAttribute("hosts", hostService.getAllHosts());
         model.addAttribute("newHost", new Host());
+        model.addAttribute("categories", hostService.getAllCategories());
         return "admin-hosts";
     }
 
     @PostMapping("/hosts/add")
-    public String addHost(@ModelAttribute("newHost") Host host) {
-        hostService.addHost(host);
+    public String addHost(@ModelAttribute("newHost") Host host,
+                          @RequestParam(required = false) List<Integer> categoryIds) {
+        hostService.addHost(host, categoryIds);
         return "redirect:/admin/hosts";
     }
 
     @GetMapping("/hosts/edit/{id}")
     public String editHostForm(@PathVariable int id, Model model) {
         model.addAttribute("host", hostService.getHostById(id));
+        model.addAttribute("categories", hostService.getAllCategories());
         return "admin-edit-host";
     }
 
     @PostMapping("/hosts/update/{id}")
-    public String updateHost(@PathVariable int id, @ModelAttribute("host") Host host) {
-        hostService.updateHost(id, host);
+    public String updateHost(@PathVariable int id, @ModelAttribute("host") Host host,
+                             @RequestParam(required = false) List<Integer> categoryIds) {
+        hostService.updateHost(id, host, categoryIds);
         return "redirect:/admin/hosts";
     }
 

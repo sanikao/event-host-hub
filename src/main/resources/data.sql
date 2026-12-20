@@ -30,3 +30,22 @@ VALUES (3, 'Asel', 'Banquet', 4, 'Nice host, music could be better.');
 
 INSERT INTO bookings (host_id, client_name, client_phone, event_date, event_type, status)
 VALUES (1, 'Cholpon', '+996 555 123 456', '2026-12-26', 'Wedding', 'PENDING');
+
+INSERT INTO categories (name) VALUES ('Wedding');
+INSERT INTO categories (name) VALUES ('Toy');
+INSERT INTO categories (name) VALUES ('Corporate');
+INSERT INTO categories (name) VALUES ('Gala');
+INSERT INTO categories (name) VALUES ('Birthday');
+INSERT INTO categories (name) VALUES ('Banquet');
+
+-- Aibek: Wedding, Toy, Banquet
+INSERT INTO host_categories (host_id, category_id) VALUES (1, 1);
+INSERT INTO host_categories (host_id, category_id) VALUES (1, 2);
+INSERT INTO host_categories (host_id, category_id) VALUES (1, 6);
+-- Elena: Wedding, Corporate, Gala
+INSERT INTO host_categories (host_id, category_id) VALUES (2, 1);
+INSERT INTO host_categories (host_id, category_id) VALUES (2, 3);
+INSERT INTO host_categories (host_id, category_id) VALUES (2, 4);
+-- Nurlan: Birthday, Banquet
+INSERT INTO host_categories (host_id, category_id) VALUES (3, 5);
+INSERT INTO host_categories (host_id, category_id) VALUES (3, 6);

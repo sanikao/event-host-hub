@@ -1,5 +1,7 @@
 PRAGMA foreign_keys = ON;
 
+DROP TABLE IF EXISTS host_categories;
+DROP TABLE IF EXISTS categories;
 DROP TABLE IF EXISTS bookings;
 DROP TABLE IF EXISTS reviews;
 DROP TABLE IF EXISTS hosts;
@@ -35,4 +37,19 @@ CREATE TABLE bookings (
     event_type VARCHAR(100) NOT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
     FOREIGN KEY (host_id) REFERENCES hosts(id) ON DELETE CASCADE
+);
+
+-- Категории мероприятий
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name VARCHAR(100) NOT NULL UNIQUE
+);
+
+-- Связующая таблица N:M: ведущий <-> категория
+CREATE TABLE host_categories (
+    host_id INTEGER NOT NULL,
+    category_id INTEGER NOT NULL,
+    PRIMARY KEY (host_id, category_id),
+    FOREIGN KEY (host_id) REFERENCES hosts(id) ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
 );
