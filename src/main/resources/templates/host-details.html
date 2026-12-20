@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${host.fullName}">Host Profile</title>
+</head>
+<body>
+<p><a th:href="@{/hosts}">← Back to Catalog</a></p>
+
+<h1 th:text="${host.fullName}">Host Name</h1>
+<p><strong>City:</strong> <span th:text="${host.city}"></span></p>
+<p><strong>Languages:</strong> <span th:text="${host.languages}"></span></p>
+<p><strong>Specialization:</strong> <span th:text="${host.specialization}"></span></p>
+<p><strong>Experience:</strong> <span th:text="${host.experienceYears + ' years (' + host.getExperienceLevel() + ')'}"></span></p>
+<p><strong>Rating:</strong> <span th:text="${'★ ' + host.averageRating}"></span></p>
+<p><strong>Base Price (up to 5h):</strong> $<span th:text="${host.pricePerEvent}"></span></p>
+
+<form method="get" th:action="@{/hosts/{id}(id=${host.id})}">
+    <label>Estimate for hours:</label>
+    <input type="number" name="hours" min="1" max="15" th:value="${hours}" />
+    <button type="submit">Calculate</button>
+</form>
+<p><strong>Estimated Price (<span th:text="${hours}"></span>h):</strong> $<span th:text="${estimatedPrice}"></span></p>
+
+<hr>
+<h2>Book This Host</h2>
+<form th:action="@{/hosts/{id}/bookings(id=${host.id})}" th:object="${newBooking}" method="post">
+    <p><input type="text" th:field="*{clientName}" placeholder="Your Name" required /></p>
+    <p><input type="text" th:field="*{clientPhone}" placeholder="Phone (+996...)" required /></p>
+    <p><input type="text" th:field="*{eventDate}" placeholder="Date (e.g. 2026-12-28)" required /></p>
+    <p><input type="text" th:field="*{eventType}" placeholder="Event Type (Wedding, Birthday...)" required /></p>
+    <button type="submit">Send Booking Request</button>
+</form>
+
+<hr>
+<h2>Reviews</h2>
+<ul>
+    <li th:each="r : ${reviews}">
+        <strong th:text="${r.authorName}"></strong>
+        (<span th:text="${r.eventType}"></span>) —
+        <strong>★ <span th:text="${r.rating}"></span>/5</strong>:
+        <span th:text="${r.comment}"></span>
+    </li>
+</ul>
+
+<h3>Leave a Review</h3>
+<form th:action="@{/hosts/{id}/reviews(id=${host.id})}" th:object="${newReview}" method="post">
+    <p><input type="text" th:field="*{authorName}" placeholder="Your Name" required /></p>
+    <p><input type="text" th:field="*{eventType}" placeholder="Event Type" required /></p>
+    <p>
+        Rating (1-5):
+        <input type="number" th:field="*{rating}" min="1" max="5" required />
+    </p>
+    <p><textarea th:field="*{comment}" placeholder="Write your feedback..." required></textarea></p>
+    <button type="submit">Submit Review</button>
+</form>
+</body>
+</html>

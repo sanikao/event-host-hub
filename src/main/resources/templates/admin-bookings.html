@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — Bookings & Reviews</title>
+</head>
+<body>
+<h1>Admin Panel — Bookings & Reviews</h1>
+<p>
+    <a th:href="@{/hosts}">Customer Catalog</a> |
+    <a th:href="@{/admin/hosts}">Manage Hosts</a> |
+    <a th:href="@{/admin/bookings}">Bookings & Reviews</a>
+</p>
+
+<h2>Booking Requests</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Host ID</th>
+        <th>Client</th>
+        <th>Phone</th>
+        <th>Date</th>
+        <th>Event Type</th>
+        <th>Status</th>
+        <th>Change Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="b : ${bookings}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.hostId}"></td>
+        <td th:text="${b.clientName}"></td>
+        <td th:text="${b.clientPhone}"></td>
+        <td th:text="${b.eventDate}"></td>
+        <td th:text="${b.eventType}"></td>
+        <td th:text="${b.status}"></td>
+        <td>
+            <form th:action="@{/admin/bookings/{id}/status(id=${b.id})}" method="post" style="display:inline;">
+                <input type="hidden" name="status" value="APPROVED" />
+                <button type="submit">Approve</button>
+            </form>
+            <form th:action="@{/admin/bookings/{id}/status(id=${b.id})}" method="post" style="display:inline;">
+                <input type="hidden" name="status" value="REJECTED" />
+                <button type="submit">Reject</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h2>All Reviews</h2>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Host ID</th>
+        <th>Author</th>
+        <th>Rating</th>
+        <th>Comment</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="r : ${reviews}">
+        <td th:text="${r.id}"></td>
+        <td th:text="${r.hostId}"></td>
+        <td th:text="${r.authorName}"></td>
+        <td th:text="${r.rating}"></td>
+        <td th:text="${r.comment}"></td>
+        <td><a th:href="@{/admin/reviews/delete/{id}(id=${r.id})}">Delete</a></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

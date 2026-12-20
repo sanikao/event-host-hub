@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — Manage Hosts</title>
+</head>
+<body>
+<h1>Admin Panel — Hosts Management</h1>
+<p>
+    <a th:href="@{/hosts}">Customer Catalog</a> |
+    <a th:href="@{/admin/hosts}">Manage Hosts</a> |
+    <a th:href="@{/admin/bookings}">Bookings & Reviews</a>
+</p>
+
+<h2>Add New Host</h2>
+<form th:action="@{/admin/hosts/add}" th:object="${newHost}" method="post">
+    <input type="text" th:field="*{fullName}" placeholder="Full Name" required />
+    <input type="text" th:field="*{city}" placeholder="City" required />
+    <input type="text" th:field="*{languages}" placeholder="Languages" required />
+    <input type="text" th:field="*{specialization}" placeholder="Specialization" required />
+    <input type="number" step="0.01" th:field="*{pricePerEvent}" placeholder="Price" required />
+    <input type="number" th:field="*{experienceYears}" placeholder="Years Exp." required />
+    <label><input type="checkbox" th:field="*{available}" /> Available</label>
+    <button type="submit">Add Host</button>
+</form>
+
+<br>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Languages</th>
+        <th>Specialization</th>
+        <th>Price</th>
+        <th>Exp</th>
+        <th>Rating</th>
+        <th>Available</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="h : ${hosts}">
+        <td th:text="${h.id}"></td>
+        <td th:text="${h.fullName}"></td>
+        <td th:text="${h.city}"></td>
+        <td th:text="${h.languages}"></td>
+        <td th:text="${h.specialization}"></td>
+        <td th:text="${h.pricePerEvent}"></td>
+        <td th:text="${h.experienceYears}"></td>
+        <td th:text="${h.averageRating}"></td>
+        <td th:text="${h.available ? 'Yes' : 'No'}"></td>
+        <td>
+            <a th:href="@{/admin/hosts/edit/{id}(id=${h.id})}">Edit</a> |
+            <a th:href="@{/admin/hosts/delete/{id}(id=${h.id})}"
+               onclick="return confirm('Delete this host?')">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

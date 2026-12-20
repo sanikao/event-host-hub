@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — Edit Host</title>
+</head>
+<body>
+<h1>Edit Host</h1>
+<form th:action="@{/admin/hosts/update/{id}(id=${host.id})}" th:object="${host}" method="post">
+    <p><label>Full Name:</label><br><input type="text" th:field="*{fullName}" required /></p>
+    <p><label>City:</label><br><input type="text" th:field="*{city}" required /></p>
+    <p><label>Languages:</label><br><input type="text" th:field="*{languages}" required /></p>
+    <p><label>Specialization:</label><br><input type="text" th:field="*{specialization}" required /></p>
+    <p><label>Price per Event:</label><br><input type="number" step="0.01" th:field="*{pricePerEvent}" required /></p>
+    <p><label>Experience Years:</label><br><input type="number" th:field="*{experienceYears}" required /></p>
+    <p><label><input type="checkbox" th:field="*{available}" /> Available for booking</label></p>
+    <button type="submit">Update Host</button>
+    <a th:href="@{/admin/hosts}">Cancel</a>
+</form>
+</body>
+</html>
